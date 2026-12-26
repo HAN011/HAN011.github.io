@@ -12,7 +12,7 @@ export const DATA = {
   description:
     "聚焦轮腿 / 双足机器人运动控制、强化学习与 Sim2Real 部署。",
   summary:
-    "具备机构建模、Real2Sim 辨识、多技能策略训练、ONNX 导出及 **C++ / ROS2 / EtherCAT（500 µs / 1 kHz）** 实车切换的完整工程闭环。",
+    "聚焦轮腿 / 双足机器人机构建模、经典控制、强化学习、多技能策略训练与 ONNX 部署校验，具备仿真到 STM32 实物联调的工程闭环。",
   avatarUrl: "/avatar.png",
   skillGroups: [
     {
@@ -91,20 +91,6 @@ export const DATA = {
     },
   },
   experience: [
-    {
-      company: "RMCS-WheelLeg · 轮腿 Sim2Real 与多控制器部署",
-      href: "https://github.com/HAN011/RMCS-WheelLeg",
-      title: "核心开发者 · C++ / ROS2 / EtherCAT / MPC-RL / Real2Sim",
-      logoLabel: "RL",
-      start: "2026.12",
-      end: "至今",
-      highlights: [
-        "通信与实时调度：设计 500 µs EtherCAT 主站下的分批错峰腿部交互（轮端保持 1 kHz、腿部 500 Hz 同步），完成独立底盘航向编码器轮询与默认云台偏航跟随，实车反馈回读全程零掉线；带动力 RL 跟随按实车验收持续推进。",
-        "控制器集成与分工：合入实车验证过的横滚反馈（IMU 差分 + 编码器保护）与分段制动，将 MPC 扩展至 63 ms 预测时域（Huber 航向跟踪 + 软状态约束）并对接 4 帧历史多技能策略推理；底层推理子模块复用开源上游框架。",
-        "问题定位与辨识：围绕“大伸展姿态切入易产生瞬态抖动”的问题，通过接管稳定域极坐标扫描、状态覆盖密度审计及固定基座实机回放辨识，分别定位出初始化覆盖盲区与端部伸展阻力偏差，并校准底盘碰撞外壳几何。",
-        "部署接口与多技能迭代：统一纯机载 119 维观测与固定 375 mm 机械上限，完成 ONNX 导出与逐帧数值对齐校验；小陀螺稳态姿态已大幅压低，退出过程超调仍在持续收口。",
-      ],
-    },
     {
       company: "RoboMaster 2025 · 广域闭链五连杆双轮腿",
       href: "https://github.com/Alliance-EC/WheelLeg_H7",
@@ -213,46 +199,8 @@ export const DATA = {
       badgeNote: "MuJoCo 实录节选",
     },
     {
-      title: "RMCS-WheelLeg · 轮腿 Sim2Real 与部署平台",
-      href: "https://github.com/HAN011/RMCS-WheelLeg",
-      dates: "2026.12 – 至今 · C++ / ROS2 / 实车部署",
-      active: true,
-      description:
-        "打通 **LQR / MPC → RL（50 Hz）** 链路与 **EtherCAT 500 µs / 1 kHz** 通信，完成实车 `LQR → RL` 切换（10,000 拍零掉线）、**1,591 点**接管稳定域扫描及 **Real2Sim 辨识**（角度 RMSE `1.332° → 0.676°`）。",
-      technologies: [
-        "C++",
-        "ROS2",
-        "EtherCAT",
-        "LQR / MPC",
-        "RL",
-        "ONNX Runtime",
-        "Real2Sim",
-      ],
-      links: [
-        {
-          type: "Repo",
-          href: "https://github.com/HAN011/RMCS-WheelLeg",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "lqr-rl",
-          href: "https://github.com/HAN011/RMCS-WheelLeg/tree/wheelleg/lqr-rl",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "mpc",
-          href: "https://github.com/HAN011/RMCS-WheelLeg/tree/wheelleg/mpc",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/media/u10000-domain.webp",
-      video: "",
-      poster: "",
-      badgeNote: "1,591 点接管域扫描",
-    },
-    {
       title: "多技能统一策略（平动 / 小陀螺 / 跳跃）",
-      href: "https://github.com/HAN011/RMCS-WheelLeg",
+      href: "",
       dates: "2026.12 · 119D 纯机载观测 / 375 mm",
       active: true,
       description:
@@ -264,13 +212,7 @@ export const DATA = {
         "ONNX Runtime",
         "Locomotion",
       ],
-      links: [
-        {
-          type: "部署平台",
-          href: "https://github.com/HAN011/RMCS-WheelLeg",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
+      links: [],
       image: "/media/multiskill-poster.jpg",
       video: "/media/multiskill-preview.mp4",
       poster: "/media/multiskill-poster.jpg",
@@ -278,7 +220,7 @@ export const DATA = {
     },
     {
       title: "全向倒地自起 → 统一策略接管",
-      href: "https://github.com/HAN011/RMCS-WheelLeg",
+      href: "",
       dates: "2026.12 · 8 方位 + 180° 仰翻",
       active: true,
       description:
@@ -290,13 +232,7 @@ export const DATA = {
         "PhysX 400 Hz",
         "Multi-Convex Gimbal",
       ],
-      links: [
-        {
-          type: "部署平台",
-          href: "https://github.com/HAN011/RMCS-WheelLeg",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
+      links: [],
       image: "/media/getup180-poster.jpg",
       video: "/media/getup180-preview.mp4",
       poster: "/media/getup180-poster.jpg",

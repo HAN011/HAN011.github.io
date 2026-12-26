@@ -56,6 +56,23 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
+  const media = video ? (
+    <video
+      src={video}
+      poster={poster || undefined}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      className="w-full aspect-video object-cover"
+    />
+  ) : image ? (
+    <ProjectImage src={image} alt={title} />
+  ) : (
+    <div className="w-full aspect-video bg-muted" />
+  );
+
   return (
     <div
       className={cn(
@@ -64,29 +81,18 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0 bg-muted border-b border-border/60">
-        <Link
-          href={href || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
-          {video ? (
-            <video
-              src={video}
-              poster={poster || undefined}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              className="w-full aspect-video object-cover"
-            />
-          ) : image ? (
-            <ProjectImage src={image} alt={title} />
-          ) : (
-            <div className="w-full aspect-video bg-muted" />
-          )}
-        </Link>
+        {href ? (
+          <Link
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            {media}
+          </Link>
+        ) : (
+          media
+        )}
       </div>
       <div className="p-5 sm:p-6 flex flex-col gap-3.5 flex-1">
         <div className="flex items-start justify-between gap-2">
@@ -101,15 +107,17 @@ export function ProjectCard({
               )}
             </div>
           </div>
-          <Link
-            href={href || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm shrink-0"
-            aria-label={`Open ${title}`}
-          >
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
+          {href && (
+            <Link
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm shrink-0"
+              aria-label={`Open ${title}`}
+            >
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          )}
         </div>
         <div className="text-xs sm:text-sm flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
           <Markdown>{description}</Markdown>
