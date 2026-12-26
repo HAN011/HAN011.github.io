@@ -108,7 +108,7 @@ export const DATA = {
     {
       company: "RoboMaster 2025 · 广域闭链五连杆双轮腿",
       href: "https://github.com/Alliance-EC/WheelLeg_H7",
-      title: "高校联盟赛冠军 & 步兵机器人组一等奖 · 控制 / RL / 机构优化",
+      title: "步兵机器人组一等奖 · 控制 / RL / 机构优化",
       logoLabel: "RM25",
       start: "2024.09",
       end: "2025.06",
@@ -178,7 +178,7 @@ export const DATA = {
     {
       title: "五连杆闭链双轮腿机器人 (R4 / H7)",
       href: "https://github.com/Alliance-EC/WheelLeg_H7",
-      dates: "2024.09 – 2025.06 · RM2025 冠军",
+      dates: "2024.09 – 2025.06 · RM2025 步兵一等奖",
       active: true,
       description:
         "打通 **建模仿真 → STM32 实物控制** 全链路（VMC + LQR + Kalman 观测）。非对称构型工作空间 **+22%**、20 cm 越障成功率 **> 90%**、RL 平地速度 **3 m/s**。",
@@ -321,7 +321,7 @@ export const DATA = {
     {
       title: "RoboMaster 机甲大师高校联盟赛 & 全国赛",
       dates: "2024 – 2025",
-      location: "冠军 / 一等奖 / 二等奖",
+      location: "一等奖 / 二等奖",
       description:
         "2025 东部区域赛一等奖、全国赛步兵机器人组一等奖；2024 东部区域赛一等奖、全国赛二等奖、空中机器人组三等奖。",
       links: [
