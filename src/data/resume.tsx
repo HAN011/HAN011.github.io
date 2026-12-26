@@ -1,0 +1,363 @@
+import { Icons } from "@/components/icons";
+import { BookOpen, FolderGit2, HomeIcon } from "lucide-react";
+
+export const DATA = {
+  name: "岑子涵",
+  handle: "HAN011 / ccczorange",
+  initials: "ZC",
+  url: "https://han011.github.io",
+  location: "南京",
+  locationLink: "https://github.com/HAN011",
+  roleBadge: "寻求具身智能 / 运控 / RL 实习 · 周一至周六 · 随时到岗",
+  description:
+    "聚焦轮腿 / 双足机器人运动控制、强化学习与 Sim2Real 部署。",
+  summary:
+    "具备机构建模、Real2Sim 辨识、多技能策略训练、ONNX 导出及 **C++ / ROS2 / EtherCAT（500 µs / 1 kHz）** 实车切换的完整工程闭环。",
+  avatarUrl: "/avatar.png",
+  skillGroups: [
+    {
+      label: "强化学习与仿真",
+      items: [
+        "Isaac Lab",
+        "Isaac Gym",
+        "Genesis",
+        "MuJoCo",
+        "PyTorch",
+        "rsl_rl",
+        "ROS2",
+        "ONNX Runtime",
+        "MATLAB Simulink",
+        "Webots",
+      ],
+    },
+    {
+      label: "控制与算法",
+      items: [
+        "PPO",
+        "Reward Shaping",
+        "Curriculum Learning",
+        "Domain Randomization",
+        "Real2Sim",
+        "LQR",
+        "MPC",
+        "VMC",
+        "PID",
+        "Kalman Filter",
+        "Jacobian",
+        "A*",
+        "B-Spline",
+      ],
+    },
+    {
+      label: "嵌入式、语言与工具",
+      items: [
+        "C++",
+        "Python",
+        "Linux",
+        "CMake",
+        "STM32F4 / H7",
+        "FreeRTOS",
+        "EtherCAT",
+        "CAN / FDCAN",
+        "UART",
+        "USB CDC",
+        "Docker",
+        "Git / GitHub",
+        "VSCode + EIDE",
+        "Ozone",
+      ],
+    },
+  ],
+  navbar: [
+    { href: "#hero", icon: HomeIcon, label: "首页" },
+    { href: "#projects", icon: FolderGit2, label: "项目" },
+    { href: "#papers", icon: BookOpen, label: "论文专利" },
+  ],
+  contact: {
+    email: "zihancen@njust.edu.cn",
+    social: {
+      GitHub: {
+        name: "GitHub",
+        url: "https://github.com/HAN011",
+        icon: Icons.github,
+        navbar: true,
+      },
+      Email: {
+        name: "Email",
+        url: "mailto:zihancen@njust.edu.cn",
+        icon: Icons.email,
+        navbar: true,
+      },
+    },
+  },
+  experience: [
+    {
+      company: "RMCS-WheelLeg · 轮腿 Sim2Real 与多控制器部署",
+      href: "https://github.com/HAN011/RMCS-WheelLeg",
+      title: "核心开发者 · C++ / ROS2 / EtherCAT / MPC-RL / Real2Sim",
+      logoLabel: "RL",
+      start: "2026.12",
+      end: "至今",
+      highlights: [
+        "通信与实时调度：设计 500 µs EtherCAT 主站下的分批错峰腿部交互（轮端保持 1 kHz、腿部 500 Hz 同步），完成独立底盘航向编码器轮询与默认云台偏航跟随，实车反馈回读全程零掉线；带动力 RL 跟随按实车验收持续推进。",
+        "控制器集成与分工：合入实车验证过的横滚反馈（IMU 差分 + 编码器保护）与分段制动，将 MPC 扩展至 63 ms 预测时域（Huber 航向跟踪 + 软状态约束）并对接 4 帧历史多技能策略推理；底层推理子模块复用开源上游框架。",
+        "问题定位与辨识：围绕“大伸展姿态切入易产生瞬态抖动”的问题，通过接管稳定域极坐标扫描、状态覆盖密度审计及固定基座实机回放辨识，分别定位出初始化覆盖盲区与端部伸展阻力偏差，并校准底盘碰撞外壳几何。",
+        "部署接口与多技能迭代：统一纯机载 119 维观测与固定 375 mm 机械上限，完成 ONNX 导出与逐帧数值对齐校验；小陀螺稳态姿态已大幅压低，退出过程超调仍在持续收口。",
+      ],
+    },
+    {
+      company: "RoboMaster 2025 · 广域闭链五连杆双轮腿",
+      href: "https://github.com/Alliance-EC/WheelLeg_H7",
+      title: "高校联盟赛冠军 & 步兵机器人组一等奖 · 控制 / RL / 机构优化",
+      logoLabel: "RM25",
+      start: "2024.09",
+      end: "2025.06",
+      highlights: [
+        "主导闭链五连杆机构的运动学 / 动力学耦合建模、变腿长下支撑力与姿态解耦控制，以及打滑 / 离地工况的状态估计。",
+        "打通建模仿真 → STM32 实物联调全链路，在嵌入式端落地 VMC、腿长 PID、变腿长 LQR 与 Kalman 速度观测。",
+        "设计 GPU 加速杆长参数搜索流程优化非对称构型工作空间，并搭建并行 RL 训练环境完成跨仿真引擎迁移验证。",
+      ],
+    },
+    {
+      company: "RoboMaster 2024 · 嵌入式电控 / 飞控 / 路径规划",
+      href: "https://github.com/HAN011",
+      title: "全国赛二等奖 & 飞镖系统一等奖 · 研发代表 / 无人机电控负责人",
+      logoLabel: "RM24",
+      start: "2023.11",
+      end: "2024.07",
+      highlights: [
+        "飞镖发射：针对 26 m 外命中 20×20 cm 的弹速一致性难题，建立弹簧-滑轮动力学模型并设计 Kalman 滤波力闭环，打出队史第一发基地镖。",
+        "无人机无 GPS 定位：集成激光雷达 SLAM 6-DoF 位姿，经 ROS2 / MAVROS 以 30 Hz 注入飞控 EKF 实现定点悬停，大一任唯一电控负责人、国赛零故障。",
+        "路径规划：结合人工智能课程提出风险感知改进 A*（风险代价 + 高风险硬筛 + B 样条平滑），200 组仿真 100% 无碰到达，平均障碍距离 +28.7%。",
+        "大二 / 大三任研发代表，主调步兵命中率 32.8%（赛区第一）。",
+      ],
+    },
+  ],
+  education: [
+    {
+      school: "南京大学",
+      href: "https://www.nju.edu.cn/",
+      degree: "机器人工程专业",
+      stage: "硕士研究生",
+      highlight: "2027 级",
+      logoLabel: "NJU",
+      dateLabel: "2027.09 入学",
+    },
+    {
+      school: "南京理工大学",
+      href: "https://www.njust.edu.cn/",
+      degree: "自动化专业",
+      stage: "本科",
+      highlight: "排名 2 / 164（前 1.2%）· CET-6 563",
+      logoLabel: "NJUST",
+      dateLabel: "2023.09 – 2027.06",
+    },
+  ],
+  papers: [
+    {
+      title: "广域闭链式五连杆双轮腿设计与控制（相关工作）",
+      venue: "IEEE ICRA 2027",
+      role: "第一作者",
+      status: "Under Review",
+      statusTone: "blue" as const,
+      summary:
+        "已投稿，目前审稿中。覆盖非对称杆长搜索优化、变腿长 LQR/VMC 解耦控制与 RL 跨仿真迁移。",
+      href: "https://github.com/Alliance-EC/WheelLeg_H7",
+    },
+    {
+      title: "外观设计专利：机器人（广域闭链式五连杆双轮腿）",
+      venue: "国家知识产权局 · 专利号 ZL 2025 3 0452110.0",
+      role: "第一设计人",
+      status: "Granted",
+      statusTone: "emerald" as const,
+      summary: "广域闭链式五连杆双轮腿机器人构型外观设计专利，已正式授权。",
+      href: "",
+    },
+  ],
+  projects: [
+    {
+      title: "五连杆闭链双轮腿机器人 (R4 / H7)",
+      href: "https://github.com/Alliance-EC/WheelLeg_H7",
+      dates: "2024.09 – 2025.06 · RM2025 冠军",
+      active: true,
+      description:
+        "打通 **建模仿真 → STM32 实物控制** 全链路（VMC + LQR + Kalman 观测）。非对称构型工作空间 **+22%**、20 cm 越障成功率 **> 90%**、RL 平地速度 **3 m/s**。",
+      technologies: [
+        "LQR / VMC",
+        "Isaac Gym",
+        "Genesis",
+        "MuJoCo",
+        "STM32H7",
+        "FreeRTOS",
+      ],
+      links: [
+        {
+          type: "WheelLeg_H7",
+          href: "https://github.com/Alliance-EC/WheelLeg_H7",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "MuJoCo 演示",
+          href: "https://github.com/HAN011/wheelleg-classical-control/blob/integration/r4-classical-control/mujoco/r4-integrated-function-demo.mp4",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Isaac Sim 演示",
+          href: "https://github.com/HAN011/wheelleg-classical-control/blob/integration/r4-classical-control/isaacsim/r4-isaacsim-dynamic051-full-demo.mp4",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/media/r4.gif",
+      video: "/media/r4-preview.mp4",
+      poster: "/media/r4-poster.jpg",
+      badgeNote: "MuJoCo 实录节选",
+    },
+    {
+      title: "RMCS-WheelLeg · 轮腿 Sim2Real 与部署平台",
+      href: "https://github.com/HAN011/RMCS-WheelLeg",
+      dates: "2026.12 – 至今 · C++ / ROS2 / 实车部署",
+      active: true,
+      description:
+        "打通 **LQR / MPC → RL（50 Hz）** 链路与 **EtherCAT 500 µs / 1 kHz** 通信，完成实车 `LQR → RL` 切换（10,000 拍零掉线）、**1,591 点**接管稳定域扫描及 **Real2Sim 辨识**（角度 RMSE `1.332° → 0.676°`）。",
+      technologies: [
+        "C++",
+        "ROS2",
+        "EtherCAT",
+        "LQR / MPC",
+        "RL",
+        "ONNX Runtime",
+        "Real2Sim",
+      ],
+      links: [
+        {
+          type: "Repo",
+          href: "https://github.com/HAN011/RMCS-WheelLeg",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "lqr-rl",
+          href: "https://github.com/HAN011/RMCS-WheelLeg/tree/wheelleg/lqr-rl",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "mpc",
+          href: "https://github.com/HAN011/RMCS-WheelLeg/tree/wheelleg/mpc",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/media/u10000-domain.webp",
+      video: "",
+      poster: "",
+      badgeNote: "1,591 点接管域扫描",
+    },
+    {
+      title: "多技能统一策略（平动 / 小陀螺 / 跳跃）",
+      href: "https://github.com/HAN011/RMCS-WheelLeg",
+      dates: "2026.12 · 119D 纯机载观测 / 375 mm",
+      active: true,
+      description:
+        "共享主干 + 分技能头统一融合平动、小陀螺与跳跃；ONNX 与 PyTorch 在 78,240 帧最大误差 **`3.81×10⁻⁶`**。102 项多工况基准测试通过 **80 项**（平动 `42/42`、跳跃 `12/12`、小陀螺稳态双轴峰 `1.465°`）。",
+      technologies: [
+        "Isaac Lab",
+        "PhysX 400 Hz",
+        "Multi-Skill PPO",
+        "ONNX Runtime",
+        "Locomotion",
+      ],
+      links: [
+        {
+          type: "部署平台",
+          href: "https://github.com/HAN011/RMCS-WheelLeg",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/media/multiskill-poster.jpg",
+      video: "/media/multiskill-preview.mp4",
+      poster: "/media/multiskill-poster.jpg",
+      badgeNote: "跨技能仿真选例",
+    },
+    {
+      title: "全向倒地自起 → 统一策略接管",
+      href: "https://github.com/HAN011/RMCS-WheelLeg",
+      dates: "2026.12 · 8 方位 + 180° 仰翻",
+      active: true,
+      description:
+        "真实多凸包云台碰撞下完成 **8 方位 + 180° 仰翻**倒地自起并切入统一策略接管；180° 代表样例接管后漂移 **`1.00 cm`**、闭链峰值 **`0.246 mm`**、零数值异常（尚未实车部署）。",
+      technologies: [
+        "Self-Righting",
+        "Full-Sphere Pose",
+        "Handoff",
+        "PhysX 400 Hz",
+        "Multi-Convex Gimbal",
+      ],
+      links: [
+        {
+          type: "部署平台",
+          href: "https://github.com/HAN011/RMCS-WheelLeg",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/media/getup180-poster.jpg",
+      video: "/media/getup180-preview.mp4",
+      poster: "/media/getup180-poster.jpg",
+      badgeNote: "180° 仰翻仿真选例",
+    },
+  ],
+  moreProjects: [
+    {
+      title: "Webots 轮腿仿真与关节控制",
+      href: "https://github.com/HAN011/webots_wheelleg",
+      summary: "Python / Webots 2022a 搭建轮腿仿真场景，测试腿部关节和运动控制。",
+      tag: "Webots",
+    },
+    {
+      title: "TrackFall 跌倒检测",
+      href: "https://github.com/HAN011/TrackFall",
+      summary: "YOLO 姿态估计 + 多目标逐帧跟踪与跌倒判定。",
+      tag: "CV",
+    },
+  ],
+  awards: [
+    {
+      title: "RoboMaster 机甲大师高校联盟赛 & 全国赛",
+      dates: "2024 – 2025",
+      location: "冠军 / 一等奖 / 二等奖",
+      description:
+        "2025 东部区域赛一等奖、全国赛步兵机器人组一等奖；2024 东部区域赛一等奖、全国赛二等奖、空中机器人组三等奖。",
+      links: [
+        {
+          title: "WheelLeg_H7",
+          icon: <Icons.github className="h-3.5 w-3.5" />,
+          href: "https://github.com/Alliance-EC/WheelLeg_H7",
+        },
+        {
+          title: "serial_legged_robot",
+          icon: <Icons.github className="h-3.5 w-3.5" />,
+          href: "https://github.com/Alliance-EC/serial_legged_robot",
+        },
+      ],
+    },
+    {
+      title: "中国机器人技能大赛 · 单臂建筑师",
+      dates: "2024 – 2025",
+      location: "冠军（2025）· 亚军（2024）",
+      description: "连续两年获奖，涵盖机构协作与控制联调。",
+      links: [],
+    },
+    {
+      title: "中国工程机器人大赛 · 越野机器人创新创意赛",
+      dates: "2025",
+      location: "一等奖（冠军）",
+      description: "复杂地形通过性与系统集成竞赛冠军。",
+      links: [],
+    },
+    {
+      title: "奖学金与学业荣誉",
+      dates: "2024 – 2025",
+      location: "南京理工大学",
+      description:
+        "华为奖学金（2025）、校优秀学生特等奖学金（2024、2025）；专业排名 2 / 164（前 1.2%）。",
+      links: [],
+    },
+  ],
+} as const;
