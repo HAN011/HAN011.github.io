@@ -56,6 +56,7 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
+  const hasMedia = Boolean(video || image);
   const media = video ? (
     <video
       src={video}
@@ -69,9 +70,7 @@ export function ProjectCard({
     />
   ) : image ? (
     <ProjectImage src={image} alt={title} />
-  ) : (
-    <div className="w-full aspect-video bg-muted" />
-  );
+  ) : null;
 
   return (
     <div
@@ -80,20 +79,22 @@ export function ProjectCard({
         className
       )}
     >
-      <div className="relative shrink-0 bg-muted border-b border-border/60">
-        {href ? (
-          <Link
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-          >
-            {media}
-          </Link>
-        ) : (
-          media
-        )}
-      </div>
+      {hasMedia && (
+        <div className="relative shrink-0 bg-muted border-b border-border/60">
+          {href ? (
+            <Link
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block"
+            >
+              {media}
+            </Link>
+          ) : (
+            media
+          )}
+        </div>
+      )}
       <div className="p-5 sm:p-6 flex flex-col gap-3.5 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-0.5 min-w-0">

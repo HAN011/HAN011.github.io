@@ -22,10 +22,10 @@ export default function ProjectsSection() {
         </div>
         <div className="flex flex-col gap-y-2 items-center justify-center">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            仿真、控制与实机闭环
+            实机控制、多技能 RL 与可微世界模型
           </h2>
           <p className="text-muted-foreground text-sm text-balance text-center max-w-lg">
-            围绕轮腿 / 双足运动控制、多技能强化学习、倒地自起与 Sim2Real 部署（含实录片段与接管域分析）。
+            从闭链轮腿实机传统控制出发，推进统一多技能策略、全向倒地自起与四足可微世界模型研究；明确区分实机与仿真边界。
           </p>
         </div>
       </div>
